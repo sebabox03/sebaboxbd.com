@@ -4,7 +4,7 @@
 var WHATSAPP_PHONE = window.WHATSAPP_PHONE || '8801644831736';
 var MOBILE_BANKING_PHONE = '01538121816';
 var PAYMENT_WALLETS = { bKash: '01538121816', Nagad: '01644831736', Rocket: '01644831736', Upay: '01644831736' };
-const FB_PAGE_URL = 'https://www.facebook.com/share/1F3zoLEESe/';
+const FB_PAGE_URL = 'https://www.facebook.com/profile.php?id=61596700316282';
 
 let pCurrentVariation = null;
 let pCurrentPaymentMethod = 'bKash';
