@@ -184,12 +184,10 @@ function setTab2(tab, btn) {
   btn.classList.add('active', 'bg-[#E11D2E]', 'text-white', 'shadow-md', 'shadow-red-600/20');
   btn.classList.remove('glass-pill', 'text-slate-600');
   const c = document.getElementById('tabContent');
-  if (tab === 'desc') {
-    renderRichText(c, cleanHtml(pProduct.description || pProduct.short_description));
-  } else if (tab === 'delivery') {
-    c.innerHTML = DELIVERY_HTML;
-  } else {
+  if (tab === 'why') {
     c.innerHTML = WHY_HTML;
+  } else {
+    c.innerHTML = DELIVERY_HTML;
   }
 }
 window.setTab2 = setTab2;
@@ -258,23 +256,22 @@ function renderVariations() {
       seen.get(g).items.push({ v, i });
     });
 
+    const coinSvg = '<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#F59E0B"/><circle cx="12" cy="12" r="7.5" fill="#FBBF24" stroke="#FEF3C7" stroke-width="1.2"/><text x="12" y="15.5" text-anchor="middle" font-size="10" font-weight="bold" fill="#78350F" font-family="Arial,sans-serif">C</text></svg>';
     list.innerHTML = groups.map(grp => {
       const isOffer = grp.name.toLowerCase().includes('offer');
       const cardsHtml = grp.items.map(({ v, i }) => {
         const isSelected = i === 0;
         const priceNum = v.price !== null ? `${v.price.toLocaleString()} TK` : 'Ask';
         return `
-          <div class="variation-option-card flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border cursor-pointer transition-all duration-200 ${isSelected ? 'border-[#E11D2E] bg-[#FFF1F2] text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white hover:border-red-300'}" data-vi="${i}">
-            <div class="flex items-center gap-2 min-w-0">
-              <div class="var-dot-outer w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-[#E11D2E]' : 'border-slate-300'}">
+          <div class="variation-option-card flex items-center justify-between gap-1.5 px-2.5 py-2.5 rounded-xl border cursor-pointer transition-all duration-200 ${isSelected ? 'border-[#E11D2E] bg-[#FFF1F2] text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white hover:border-red-300'}" data-vi="${i}">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <div class="var-dot-outer w-3 h-3 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-[#E11D2E]' : 'border-slate-300'}">
                 <div class="var-dot-inner w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#E11D2E]' : 'bg-transparent'}"></div>
               </div>
-              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
-                <span class="material-symbols-outlined text-[13px]">monetization_on</span>
-              </span>
-              <span class="text-xs font-bold text-slate-900 truncate">${v.label || v.option}</span>
+              ${coinSvg}
+              <span class="text-[11px] font-bold text-slate-900 whitespace-nowrap">${v.label || v.option}</span>
             </div>
-            <span class="text-xs font-display font-bold text-[#E11D2E] shrink-0">${priceNum}</span>
+            <span class="text-[11px] font-display font-bold text-[#E11D2E] shrink-0 whitespace-nowrap">${priceNum}</span>
           </div>`;
       }).join('');
 
@@ -494,8 +491,8 @@ function initProductPage() {
   }
 
   renderVariations();
-  const descTab = document.querySelector('.tab-btn2[data-tab="desc"]');
-  if (descTab) setTab2('desc', descTab);
+  const deliveryTab = document.querySelector('.tab-btn2[data-tab="delivery"]');
+  if (deliveryTab) setTab2('delivery', deliveryTab);
   renderRelated();
 }
 
