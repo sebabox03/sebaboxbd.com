@@ -284,7 +284,7 @@
         <!-- Step 1: Select Plan -->
         <div>
           <div class="flex items-center justify-between mb-2.5">
-            <label class="text-xs font-bold uppercase tracking-wider text-slate-800">1. Choose Plan / Duration</label>
+            <label id="pPlanHeading" class="text-xs font-bold uppercase tracking-wider text-slate-800">1. Choose Plan / Duration</label>
             <span class="text-[11px] text-slate-500">Tap to switch</span>
           </div>
           <div id="pVariationsList" class="space-y-2.5 max-h-80 overflow-y-auto pr-0.5">
@@ -326,10 +326,16 @@
           </button>
         </div>
 
-        <!-- Optional Phone / Email Input -->
-        <div>
-          <label for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">3. Your WhatsApp or Email (Optional)</label>
-          <input id="customerPhone" type="text" placeholder="e.g. 017XXXXXXXX or you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:border-[#E11D2E] focus:ring-2 focus:ring-red-500/15 outline-none transition-all"/>
+        <!-- Account / Contact Input -->
+        <div class="space-y-2.5">
+          <div id="pKonamiWrap" class="hidden">
+            <label for="konamiIdInput" class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">3. Account Info (Konami ID)</label>
+            <input id="konamiIdInput" type="text" placeholder="Enter your Konami ID / Linked Email" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:border-[#E11D2E] focus:ring-2 focus:ring-red-500/15 outline-none transition-all"/>
+          </div>
+          <div>
+            <label id="pPhoneLabel" for="customerPhone" class="block text-xs font-bold uppercase tracking-wider text-slate-800 mb-1.5">3. Your WhatsApp or Email (Optional)</label>
+            <input id="customerPhone" type="text" placeholder="e.g. 017XXXXXXXX or you@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-900 placeholder-slate-400 focus:bg-white focus:border-[#E11D2E] focus:ring-2 focus:ring-red-500/15 outline-none transition-all"/>
+          </div>
         </div>
 
         <!-- Order Summary & CTA -->

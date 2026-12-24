@@ -242,29 +242,80 @@ function renderVariations() {
     return;
   }
   pCurrentVariation = pProduct.variations[0];
-  list.innerHTML = pProduct.variations.map((v, i) => {
-    const isSelected = i === 0;
-    const saleP = v.price !== null ? `৳${v.price.toLocaleString()}` : '৳0';
-    const regP = v.regular_price ? `৳${v.regular_price.toLocaleString()}` : '';
-    const saveP = (v.regular_price && v.regular_price > v.price) ? `Save ৳${v.regular_price - v.price}` : '';
-    return `
-      <div class="variation-option-card flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${isSelected ? 'border-[#E11D2E] bg-[#FFF1F2] text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white hover:border-red-300'}" data-vi="${i}">
-        <div class="flex items-center gap-3">
-          <div class="var-dot-outer w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-[#E11D2E]' : 'border-slate-300'}">
-            <div class="var-dot-inner w-2 h-2 rounded-full ${isSelected ? 'bg-[#E11D2E]' : 'bg-transparent'}"></div>
+  const isCoinGrid = pProduct.layout === 'coin-grid';
+  list.className = isCoinGrid ? 'space-y-4' : 'space-y-2.5 max-h-80 overflow-y-auto pr-0.5';
+
+  if (isCoinGrid) {
+    const groups = [];
+    const seen = new Map();
+    pProduct.variations.forEach((v, i) => {
+      const g = v.group || 'Coin Packs';
+      if (!seen.has(g)) {
+        const entry = { name: g, items: [] };
+        seen.set(g, entry);
+        groups.push(entry);
+      }
+      seen.get(g).items.push({ v, i });
+    });
+
+    list.innerHTML = groups.map(grp => {
+      const isOffer = grp.name.toLowerCase().includes('offer');
+      const cardsHtml = grp.items.map(({ v, i }) => {
+        const isSelected = i === 0;
+        const priceNum = v.price !== null ? `${v.price.toLocaleString()} TK` : 'Ask';
+        return `
+          <div class="variation-option-card flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl border cursor-pointer transition-all duration-200 ${isSelected ? 'border-[#E11D2E] bg-[#FFF1F2] text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white hover:border-red-300'}" data-vi="${i}">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="var-dot-outer w-3.5 h-3.5 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-[#E11D2E]' : 'border-slate-300'}">
+                <div class="var-dot-inner w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#E11D2E]' : 'bg-transparent'}"></div>
+              </div>
+              <span class="w-5 h-5 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[13px]">monetization_on</span>
+              </span>
+              <span class="text-xs font-bold text-slate-900 truncate">${v.label || v.option}</span>
+            </div>
+            <span class="text-xs font-display font-bold text-[#E11D2E] shrink-0">${priceNum}</span>
+          </div>`;
+      }).join('');
+
+      return `
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider ${isOffer ? 'text-[#E11D2E]' : 'text-slate-700'}">
+              <span>${isOffer ? '🔥' : '🪙'} ${grp.name}</span>
+            </span>
+            ${isOffer ? '<span class="px-2 py-0.5 rounded-full bg-[#FFF1F2] text-[#E11D2E] border border-red-200 text-[9px] font-bold uppercase">Special Offer</span>' : ''}
           </div>
-          <div>
-            <div class="text-sm font-semibold text-slate-900">${v.option}</div>
-            <div class="text-[11px] text-emerald-600 font-medium">${v.is_in_stock ? 'In Stock (Instant Dispatch)' : 'Out of Stock'}</div>
+          <div class="grid grid-cols-1 xs:grid-cols-2 gap-2">
+            ${cardsHtml}
           </div>
-        </div>
-        <div class="text-right">
-          <div class="text-base font-bold font-display text-slate-900">${saleP}</div>
-          ${regP ? `<div class="text-[11px] text-slate-400 line-through">${regP}</div>` : ''}
-          ${saveP ? `<span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">${saveP}</span>` : ''}
-        </div>
-      </div>`;
-  }).join('');
+        </div>`;
+    }).join('');
+  } else {
+    list.innerHTML = pProduct.variations.map((v, i) => {
+      const isSelected = i === 0;
+      const saleP = v.price !== null ? `৳${v.price.toLocaleString()}` : '৳0';
+      const regP = v.regular_price ? `৳${v.regular_price.toLocaleString()}` : '';
+      const saveP = (v.regular_price && v.regular_price > v.price) ? `Save ৳${v.regular_price - v.price}` : '';
+      return `
+        <div class="variation-option-card flex items-center justify-between p-3.5 sm:p-4 rounded-2xl border cursor-pointer transition-all duration-200 ${isSelected ? 'border-[#E11D2E] bg-[#FFF1F2] text-slate-900 shadow-sm' : 'border-slate-200 bg-slate-50 text-slate-700 hover:bg-white hover:border-red-300'}" data-vi="${i}">
+          <div class="flex items-center gap-3">
+            <div class="var-dot-outer w-4 h-4 rounded-full border-2 flex items-center justify-center ${isSelected ? 'border-[#E11D2E]' : 'border-slate-300'}">
+              <div class="var-dot-inner w-2 h-2 rounded-full ${isSelected ? 'bg-[#E11D2E]' : 'bg-transparent'}"></div>
+            </div>
+            <div>
+              <div class="text-sm font-semibold text-slate-900">${v.option}</div>
+              <div class="text-[11px] text-emerald-600 font-medium">${v.is_in_stock ? 'In Stock (Instant Dispatch)' : 'Out of Stock'}</div>
+            </div>
+          </div>
+          <div class="text-right">
+            <div class="text-base font-bold font-display text-slate-900">${saleP}</div>
+            ${regP ? `<div class="text-[11px] text-slate-400 line-through">${regP}</div>` : ''}
+            ${saveP ? `<span class="inline-block mt-0.5 text-[10px] px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold">${saveP}</span>` : ''}
+          </div>
+        </div>`;
+    }).join('');
+  }
 
   list.querySelectorAll('.variation-option-card').forEach(card => {
     card.addEventListener('click', () => {
@@ -317,9 +368,11 @@ function sendWhatsAppOrder() {
   if (!pProduct || !pCurrentVariation) return;
   const phoneInput = document.getElementById('customerPhone');
   const customerPhone = phoneInput ? phoneInput.value.trim() : '';
+  const konamiInput = document.getElementById('konamiIdInput');
+  const konamiId = konamiInput ? konamiInput.value.trim() : '';
   const price = pCurrentVariation.price !== null ? `৳${pCurrentVariation.price}` : 'Contact Us';
   const walletNum = PAYMENT_WALLETS[pCurrentPaymentMethod] || '01644831736';
-  const text = `Hello SebaBoxBD! 📦\n\nI want to order:\n*Service:* ${pProduct.name}\n*Plan:* ${pCurrentVariation.option}\n*Price:* ${price}\n*Payment Method:* ${pCurrentPaymentMethod} (Send Money to ${walletNum})${customerPhone ? `\n*My Phone/Account:* ${customerPhone}` : ''}\n\nPlease confirm my order. Thank you!`;
+  const text = `Hello SebaBoxBD! 📦\n\nI want to order:\n*Service:* ${pProduct.name}\n*Plan:* ${pCurrentVariation.option}\n*Price:* ${price}\n*Payment Method:* ${pCurrentPaymentMethod} (Send Money to ${walletNum})${konamiId ? `\n*Konami ID:* ${konamiId}` : ''}${customerPhone ? `\n*My Phone/Account:* ${customerPhone}` : ''}\n\nPlease confirm my order. Thank you!`;
   window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`, '_blank');
 }
 window.sendWhatsAppOrder = sendWhatsAppOrder;
@@ -426,6 +479,18 @@ function initProductPage() {
   } else {
     if (img) img.style.display = 'none';
     if (fb) fb.classList.remove('hidden');
+  }
+
+  const planHeading = document.getElementById('pPlanHeading');
+  if (planHeading) planHeading.innerText = pProduct.layout === 'coin-grid' ? '1. Select Recharge / Coin Pack' : '1. Choose Plan / Duration';
+
+  const konamiWrap = document.getElementById('pKonamiWrap');
+  const phoneLabel = document.getElementById('pPhoneLabel');
+  const phoneInput = document.getElementById('customerPhone');
+  if (pProduct.id === 1601) {
+    if (konamiWrap) konamiWrap.classList.remove('hidden');
+    if (phoneLabel) phoneLabel.innerText = '4. Your WhatsApp Number';
+    if (phoneInput) phoneInput.placeholder = 'e.g. 017XXXXXXXX';
   }
 
   renderVariations();
