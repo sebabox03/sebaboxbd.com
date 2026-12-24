@@ -211,9 +211,10 @@ function updateSummary() {
   const pRegPrice = document.getElementById('pRegPrice');
   const pSaveBadge = document.getElementById('pSaveBadge');
   if (!pCurrentVariation) return;
-  const sale = pCurrentVariation.price !== null ? `৳${pCurrentVariation.price.toLocaleString()}` : '৳0';
-  const reg = pCurrentVariation.regular_price ? `৳${pCurrentVariation.regular_price.toLocaleString()}` : '';
-  const save = (pCurrentVariation.regular_price && pCurrentVariation.regular_price > pCurrentVariation.price)
+  const hasPrice = pCurrentVariation.price !== null && pCurrentVariation.price !== undefined && Number(pCurrentVariation.price) > 0;
+  const sale = hasPrice ? `৳${pCurrentVariation.price.toLocaleString()}` : 'Ask Price';
+  const reg = (hasPrice && pCurrentVariation.regular_price) ? `৳${pCurrentVariation.regular_price.toLocaleString()}` : '';
+  const save = (hasPrice && pCurrentVariation.regular_price && pCurrentVariation.regular_price > pCurrentVariation.price)
     ? `Save ৳${(pCurrentVariation.regular_price - pCurrentVariation.price).toLocaleString()}` : '';
   if (summaryPrice) summaryPrice.innerText = sale;
   if (summaryPlan) summaryPlan.innerText = `${pProduct.name} • ${pCurrentVariation.option}`;
@@ -230,8 +231,13 @@ function renderVariations() {
   const list = document.getElementById('pVariationsList');
   if (!list) return;
   if (!pProduct.variations || !pProduct.variations.length) {
-    list.innerHTML = '<div class="text-sm text-slate-500 p-4 text-center">Standard license delivery.</div>';
-    pCurrentVariation = { option: 'Standard', price: getProductPricing(pProduct).min, regular_price: getProductPricing(pProduct).reg };
+    const pricing = getProductPricing(pProduct);
+    const hasPrice = pricing.min !== null && pricing.min !== undefined && Number(pricing.min) > 0;
+    const optionLabel = hasPrice ? 'Standard' : 'Custom Pack / Live Rate';
+    list.innerHTML = hasPrice
+      ? '<div class="text-sm text-slate-500 p-4 text-center">Standard license delivery.</div>'
+      : '<div class="p-3.5 sm:p-4 rounded-2xl border border-[#E11D2E] bg-[#FFF1F2] text-slate-900 text-xs sm:text-sm"><div class="font-semibold text-slate-900">Custom Top-Up / Ask Live Rate</div><div class="text-[11px] text-slate-600 mt-1">Rates vary by coin/diamond pack — tap Order on WhatsApp below to confirm today\'s exact BDT price.</div></div>';
+    pCurrentVariation = { option: optionLabel, price: hasPrice ? pricing.min : null, regular_price: pricing.reg };
     updateSummary();
     return;
   }
@@ -353,8 +359,8 @@ function renderRelated() {
           </div>
           <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
             <div>
-              <span class="text-[9px] sm:text-[10px] text-slate-400 line-through block leading-none">${pr.reg && pr.reg > pr.min ? `৳${pr.reg.toLocaleString()}` : ''}</span>
-              <div class="text-xs sm:text-lg font-display font-bold text-[#E11D2E] leading-tight">${pr.min !== null ? `৳${pr.min.toLocaleString()}` : '৳0'} <span class="text-[9px] sm:text-xs font-normal text-slate-500">/plan</span></div>
+              <span class="text-[9px] sm:text-[10px] text-slate-400 line-through block leading-none">${pr.reg && pr.min && pr.reg > pr.min ? `৳${pr.reg.toLocaleString()}` : ''}</span>
+              <div class="text-xs sm:text-lg font-display font-bold text-[#E11D2E] leading-tight">${pr.min !== null && pr.min > 0 ? `৳${pr.min.toLocaleString()} <span class="text-[9px] sm:text-xs font-normal text-slate-500">/plan</span>` : 'Ask Price'}</div>
             </div>
             <span class="px-2.5 sm:px-3 py-1.5 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#BE1221] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider flex items-center gap-0.5 group-hover:from-[#BE1221] group-hover:to-[#9F1239] shadow-sm shadow-red-600/20 shrink-0 transition-all">
               <span class="material-symbols-outlined text-[12px] sm:text-[13px]">bolt</span>
@@ -394,12 +400,6 @@ function initProductPage() {
 
   const pTitleBox = document.getElementById('pTitleBox');
   if (pTitleBox) pTitleBox.innerText = pProduct.name;
-
-  const pHeroDesc = document.getElementById('pHeroDesc');
-  if (pHeroDesc) {
-    const rawDesc = pProduct.short_description || pProduct.description || '';
-    pHeroDesc.innerText = cleanHtml(rawDesc).substring(0, 180) + '...';
-  }
 
   const badge = document.getElementById('pStockBadge');
   if (badge) {

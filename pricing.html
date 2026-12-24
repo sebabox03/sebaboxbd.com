@@ -91,7 +91,7 @@
   <!-- Mobile Navigation Drawer -->
   <div class="hidden lg:hidden border-t border-slate-200 bg-white px-6 py-4 flex flex-col gap-2 text-sm text-slate-700 shadow-lg" id="mobileMenu">
     <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="index.html">Home</a>
-    <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="index.html#catalog">Catalog (19 Products)</a>
+    <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="index.html#catalog">Catalog (23 Products)</a>
     <a class="py-2 px-3 rounded-xl bg-[#FFF1F2] text-[#E11D2E] font-semibold" href="pricing.html" onclick="toggleMobileMenu()">Price Chart (BDT)</a>
     <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="how-to-buy.html">How to Buy</a>
     <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="index.html#guarantee">365-Day Warranty</a>
@@ -348,7 +348,7 @@
         <h3 class="text-[11px] font-bold uppercase tracking-widest text-[#0F172A] mb-4">Quick Links</h3>
         <ul class="space-y-2.5 text-xs">
           <li><a class="text-slate-600 hover:text-[#E11D2E] transition-colors inline-flex items-center gap-1.5" href="index.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Home</a></li>
-          <li><a class="text-slate-600 hover:text-[#E11D2E] transition-colors inline-flex items-center gap-1.5" href="index.html#catalog"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Products Catalog (19)</a></li>
+          <li><a class="text-slate-600 hover:text-[#E11D2E] transition-colors inline-flex items-center gap-1.5" href="index.html#catalog"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Products Catalog (23)</a></li>
           <li><a class="text-[#E11D2E] font-semibold inline-flex items-center gap-1.5" href="pricing.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>Live Price Chart (BDT)</a></li>
           <li><a class="text-slate-600 hover:text-[#E11D2E] transition-colors inline-flex items-center gap-1.5" href="how-to-buy.html"><span class="material-symbols-outlined text-[14px]">chevron_right</span>How to Buy</a></li>
           <li><a class="text-slate-600 hover:text-[#E11D2E] transition-colors inline-flex items-center gap-1.5" href="index.html#guarantee"><span class="material-symbols-outlined text-[14px]">chevron_right</span>365-Day Warranty</a></li>
@@ -391,7 +391,7 @@
     </div>
 
     <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
-      <span>© 2026 SebaBoxBD — 19 verified digital products in stock.</span>
+      <span>© 2026 SebaBoxBD — 23 verified digital products in stock.</span>
       <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-emerald-600">verified</span>100% official licenses • Prices in BDT (৳) • Made for Bangladesh 🇧🇩</span>
     </div>
   </div>
@@ -429,7 +429,7 @@ function renderPricingGrid() {
   if (!grid || typeof PRODUCTS_DATA === 'undefined') return;
   const waPhone = window.WHATSAPP_PHONE || '8801644831736';
 
-  grid.innerHTML = PRODUCTS_DATA.map(p => {
+  grid.innerHTML = PRODUCTS_DATA.filter(p => !p.no_price_chart).map(p => {
     const catKey = SERVICE_CATS[p.id] || 'all';
     const catLabel = (p.categories && p.categories[0]) || 'Digital';
     const img = (p.images && p.images[0]) || '';

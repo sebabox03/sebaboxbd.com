@@ -225,7 +225,7 @@
   <!-- Mobile Navigation Drawer -->
   <div class="hidden lg:hidden border-t border-slate-200 bg-white px-6 py-4 flex flex-col gap-2 text-sm text-slate-700 shadow-lg" id="mobileMenu">
     <a class="py-2 px-3 rounded-xl bg-[#FFF1F2] text-[#E11D2E] font-semibold" href="index.html" onclick="toggleMobileMenu()">Home</a>
-    <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="#catalog" onclick="toggleMobileMenu()">Catalog (19 Products)</a>
+    <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="#catalog" onclick="toggleMobileMenu()">Catalog (23 Products)</a>
     <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="pricing.html">Price Chart (BDT)</a>
     <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="how-to-buy.html">How to Buy</a>
     <a class="py-2 px-3 rounded-xl hover:bg-slate-50 transition-colors border-b border-slate-100" href="#guarantee" onclick="toggleMobileMenu()">365-Day Warranty</a>
@@ -281,7 +281,7 @@
       <!-- Quick Stat Badges Row -->
       <div class="grid grid-cols-3 gap-2.5 mt-6 pt-4 border-t border-red-200/70">
         <div class="bg-white/90 border border-red-100 rounded-xl p-2.5 text-center">
-          <div class="font-display font-bold text-sm sm:text-base text-[#E11D2E]">19+</div>
+          <div class="font-display font-bold text-sm sm:text-base text-[#E11D2E]">23+</div>
           <div class="text-[10px] font-medium text-slate-600">Verified Products</div>
         </div>
         <div class="bg-white/90 border border-red-100 rounded-xl p-2.5 text-center">
@@ -356,7 +356,7 @@
         <button type="button" onclick="setTab('social-gaming', document.querySelector('#filterTabs [data-tab=social-gaming]')); document.getElementById('catalog').scrollIntoView({behavior:'smooth'});" class="bg-white border border-slate-200 hover:border-[#E11D2E]/50 hover:bg-[#FFF1F2]/50 rounded-2xl p-3.5 text-left shadow-sm hover:shadow-md transition-all group">
           <div class="text-lg mb-1">🎮</div>
           <div class="font-display font-bold text-xs sm:text-sm text-slate-900 group-hover:text-[#E11D2E] transition-colors">Gaming &amp; Social</div>
-          <div class="text-[11px] text-slate-500">3 Services • From ৳80</div>
+          <div class="text-[11px] text-slate-500">7 Services • From ৳80</div>
         </button>
       </div>
     </div>
@@ -395,16 +395,16 @@
   </div>
 </section>
 
-<!-- ================= 19 VERIFIED DIGITAL PRODUCTS CATALOG ================= -->
+<!-- ================= 23 VERIFIED DIGITAL PRODUCTS CATALOG ================= -->
 <section class="pt-6 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto" id="catalog">
   <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6 pb-4 border-b border-slate-200">
     <div>
       <span class="text-xs font-bold uppercase tracking-widest text-[#E11D2E]">Live Digital Catalog</span>
-      <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">All 19 Verified Digital Products</h2>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1 tracking-tight">All 23 Verified Digital Products</h2>
     </div>
     <div class="text-xs text-slate-600 flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-xs">
       <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-      <span id="activeCountText" class="font-medium">Showing 19 of 19 official licenses</span>
+      <span id="activeCountText" class="font-medium">Showing 23 of 23 official licenses</span>
     </div>
   </div>
 
@@ -430,7 +430,7 @@
   <!-- Filter Tabs -->
   <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 scrollbar-none" id="filterTabs">
     <button data-tab="all" class="tab-btn active shrink-0 px-4 py-2 rounded-xl text-xs font-semibold bg-[#E11D2E] text-white shadow-md shadow-red-600/20 transition-all" onclick="setTab('all', this)">
-      All Products (19)
+      All Products (23)
     </button>
     <button data-tab="ott" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium glass-pill text-slate-600 transition-all" onclick="setTab('ott', this)">
       🎬 OTT &amp; Streaming (6)
@@ -442,14 +442,50 @@
       🎨 Creative &amp; Design (5)
     </button>
     <button data-tab="social-gaming" class="tab-btn shrink-0 px-4 py-2 rounded-xl text-xs font-medium glass-pill text-slate-600 transition-all" onclick="setTab('social-gaming', this)">
-      🎮 Gaming &amp; Social (3)
+      🎮 Gaming &amp; Social (7)
     </button>
   </div>
 
-  <!-- 19 Framed White Box Product Cards Grid -->
+  <!-- 23 Framed White Box Product Cards Grid -->
   <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5" id="productsGrid">
 
-    <!-- 19. Clash of Clans Gold Pass -->
+    <!-- 1. eFootball Coins (First Place) -->
+    <div class="product-item bg-white border border-slate-200 border-t-4 border-t-[#E11D2E] rounded-2xl p-2.5 sm:p-3.5 shadow-sm hover:shadow-xl hover:border-[#E11D2E]/50 hover:-translate-y-1 flex flex-col justify-between transition-all duration-300 cursor-pointer group" data-category="social-gaming" data-product-id="1601" data-title="efootball coins coin top up" onclick="if (!event.target.closest('a')) openProductPage(1601)">
+      <div class="relative h-28 sm:h-44 rounded-xl overflow-hidden bg-[#FFF1F2] border border-red-100 p-1">
+        <img src="images/products/efootball-coins-top-up-bd.webp?v=3" alt="eFootball Coins" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="338"/>
+        <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[8px] sm:text-[10px] font-bold text-white uppercase tracking-wider shadow" style="background-color: #1D4ED8;">Coins</div>
+        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold bg-white/95 text-[#0F172A] border border-slate-200 shadow-sm">🎮 Gaming</div>
+      </div>
+      <div class="pt-3 px-1 pb-1 flex flex-col flex-grow justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">HOT</span>
+            <span class="text-[9px] sm:text-[11px] text-emerald-600 font-semibold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px] sm:text-[13px]">verified</span> Verified</span>
+          </div>
+          <a href="product.html?id=1601" class="block">
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-[#E11D2E] text-xs sm:text-base leading-tight line-clamp-1 sm:line-clamp-none transition-colors">eFootball Coins</h3>
+          </a>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed hidden sm:block">Instant eFootball Coins top-up for Dream Team packs &amp; Match Pass. Live BDT rate.</p>
+          <div class="hidden sm:flex flex-wrap items-center gap-1.5 mt-3">
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Konami ID</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Instant Top-Up</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Live Rate</span>
+          </div>
+        </div>
+        <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
+          <div>
+            <span class="text-[9px] sm:text-[11px] text-slate-400 block leading-none">Live Market Rate</span>
+            <div class="text-xs sm:text-base font-display font-bold text-[#E11D2E] leading-tight">Ask Price</div>
+          </div>
+          <a href="product.html?id=1601" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#BE1221] hover:from-[#BE1221] hover:to-[#9F1239] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-0.5 sm:gap-1 shadow-sm shadow-red-600/20 transition-all shrink-0">
+            <span class="material-symbols-outlined text-[12px] sm:text-[14px]">bolt</span>
+            <span>Unbox</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Clash of Clans Gold Pass -->
     <div class="product-item bg-white border border-slate-200 border-t-4 border-t-[#E11D2E] rounded-2xl p-2.5 sm:p-3.5 shadow-sm hover:shadow-xl hover:border-[#E11D2E]/50 hover:-translate-y-1 flex flex-col justify-between transition-all duration-300 cursor-pointer group" data-category="social-gaming" data-product-id="137" data-title="clash of clans gold pass" onclick="if (!event.target.closest('a')) openProductPage(137)">
       <div class="relative h-28 sm:h-44 rounded-xl overflow-hidden bg-[#FFF1F2] border border-red-100 p-1">
         <img src="images/products/clash-of-clans-gold-pass-bd.webp?v=3" alt="Clash of Clans Gold Pass" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="338"/>
@@ -478,6 +514,114 @@
             <div class="text-xs sm:text-lg font-display font-bold text-[#E11D2E] leading-tight">৳250 <span class="text-[9px] sm:text-xs font-normal text-slate-500">/pass</span></div>
           </div>
           <a href="product.html?id=137" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#BE1221] hover:from-[#BE1221] hover:to-[#9F1239] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-0.5 sm:gap-1 shadow-sm shadow-red-600/20 transition-all shrink-0">
+            <span class="material-symbols-outlined text-[12px] sm:text-[14px]">bolt</span>
+            <span>Unbox</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Clash Royale Royal Pass -->
+    <div class="product-item bg-white border border-slate-200 border-t-4 border-t-[#E11D2E] rounded-2xl p-2.5 sm:p-3.5 shadow-sm hover:shadow-xl hover:border-[#E11D2E]/50 hover:-translate-y-1 flex flex-col justify-between transition-all duration-300 cursor-pointer group" data-category="social-gaming" data-product-id="1602" data-title="clash royale royal pass pack" onclick="if (!event.target.closest('a')) openProductPage(1602)">
+      <div class="relative h-28 sm:h-44 rounded-xl overflow-hidden bg-[#FFF1F2] border border-red-100 p-1">
+        <img src="images/products/clash-royale-royal-pass-bd.webp?v=3" alt="Clash Royale Royal Pass" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="338"/>
+        <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[8px] sm:text-[10px] font-bold text-white uppercase tracking-wider shadow" style="background-color: #7C3AED;">Pass</div>
+        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold bg-white/95 text-[#0F172A] border border-slate-200 shadow-sm">🎮 Gaming</div>
+      </div>
+      <div class="pt-3 px-1 pb-1 flex flex-col flex-grow justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">HOT</span>
+            <span class="text-[9px] sm:text-[11px] text-emerald-600 font-semibold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px] sm:text-[13px]">verified</span> Verified</span>
+          </div>
+          <a href="product.html?id=1602" class="block">
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-[#E11D2E] text-xs sm:text-base leading-tight line-clamp-1 sm:line-clamp-none transition-colors">Clash Royale Royal Pass</h3>
+          </a>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed hidden sm:block">Seasonal Pass Royale tiers, Evolution Shards, Wild Cards &amp; Tower Skins.</p>
+          <div class="hidden sm:flex flex-wrap items-center gap-1.5 mt-3">
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Discount ৳850</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Non-Discount ৳1,200</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Supercell ID</span>
+          </div>
+        </div>
+        <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
+          <div>
+            <span class="text-[9px] sm:text-[11px] text-slate-500 font-medium block leading-none">Non-Discount ৳1,200</span>
+            <div class="text-xs sm:text-lg font-display font-bold text-[#E11D2E] leading-tight">৳850 <span class="text-[9px] sm:text-xs font-normal text-slate-500">/discount</span></div>
+          </div>
+          <a href="product.html?id=1602" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#BE1221] hover:from-[#BE1221] hover:to-[#9F1239] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-0.5 sm:gap-1 shadow-sm shadow-red-600/20 transition-all shrink-0">
+            <span class="material-symbols-outlined text-[12px] sm:text-[14px]">bolt</span>
+            <span>Unbox</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Mobile Legends Diamonds -->
+    <div class="product-item bg-white border border-slate-200 border-t-4 border-t-[#E11D2E] rounded-2xl p-2.5 sm:p-3.5 shadow-sm hover:shadow-xl hover:border-[#E11D2E]/50 hover:-translate-y-1 flex flex-col justify-between transition-all duration-300 cursor-pointer group" data-category="social-gaming" data-product-id="1603" data-title="mobile legends diamonds mlbb diamond" onclick="if (!event.target.closest('a')) openProductPage(1603)">
+      <div class="relative h-28 sm:h-44 rounded-xl overflow-hidden bg-[#FFF1F2] border border-red-100 p-1">
+        <img src="images/products/mobile-legends-diamonds-bd.webp?v=3" alt="Mobile Legends Diamonds" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="338"/>
+        <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[8px] sm:text-[10px] font-bold text-white uppercase tracking-wider shadow" style="background-color: #0284C7;">Diamonds</div>
+        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold bg-white/95 text-[#0F172A] border border-slate-200 shadow-sm">🎮 Gaming</div>
+      </div>
+      <div class="pt-3 px-1 pb-1 flex flex-col flex-grow justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-[#FFF1F2] text-[#E11D2E] border border-red-200 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">POPULAR</span>
+            <span class="text-[9px] sm:text-[11px] text-emerald-600 font-semibold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px] sm:text-[13px]">verified</span> Verified</span>
+          </div>
+          <a href="product.html?id=1603" class="block">
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-[#E11D2E] text-xs sm:text-base leading-tight line-clamp-1 sm:line-clamp-none transition-colors">Mobile Legends Diamonds</h3>
+          </a>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed hidden sm:block">MLBB Diamonds &amp; Weekly Diamond Pass delivered straight via User ID + Zone ID.</p>
+          <div class="hidden sm:flex flex-wrap items-center gap-1.5 mt-3">
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">UID + Zone ID</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">No Password</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Live Rate</span>
+          </div>
+        </div>
+        <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
+          <div>
+            <span class="text-[9px] sm:text-[11px] text-slate-400 block leading-none">Live Market Rate</span>
+            <div class="text-xs sm:text-base font-display font-bold text-[#E11D2E] leading-tight">Ask Price</div>
+          </div>
+          <a href="product.html?id=1603" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#BE1221] hover:from-[#BE1221] hover:to-[#9F1239] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-0.5 sm:gap-1 shadow-sm shadow-red-600/20 transition-all shrink-0">
+            <span class="material-symbols-outlined text-[12px] sm:text-[14px]">bolt</span>
+            <span>Unbox</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Free Fire Diamonds -->
+    <div class="product-item bg-white border border-slate-200 border-t-4 border-t-[#E11D2E] rounded-2xl p-2.5 sm:p-3.5 shadow-sm hover:shadow-xl hover:border-[#E11D2E]/50 hover:-translate-y-1 flex flex-col justify-between transition-all duration-300 cursor-pointer group" data-category="social-gaming" data-product-id="1604" data-title="free fire diamonds diamond top up" onclick="if (!event.target.closest('a')) openProductPage(1604)">
+      <div class="relative h-28 sm:h-44 rounded-xl overflow-hidden bg-[#FFF1F2] border border-red-100 p-1">
+        <img src="images/products/free-fire-diamonds-bd.webp?v=3" alt="Free Fire Diamonds" class="w-full h-full object-cover rounded-lg transition-transform duration-700 group-hover:scale-105" loading="lazy" decoding="async" width="600" height="338"/>
+        <div class="absolute top-2 right-2 px-2 py-0.5 rounded-md text-[8px] sm:text-[10px] font-bold text-white uppercase tracking-wider shadow" style="background-color: #EA580C;">Diamonds</div>
+        <div class="absolute top-2 left-2 px-2 py-0.5 rounded-full text-[8px] sm:text-[10px] font-semibold bg-white/95 text-[#0F172A] border border-slate-200 shadow-sm">🎮 Gaming</div>
+      </div>
+      <div class="pt-3 px-1 pb-1 flex flex-col flex-grow justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-1 mb-1.5">
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider">HOT</span>
+            <span class="text-[9px] sm:text-[11px] text-emerald-600 font-semibold flex items-center gap-0.5"><span class="material-symbols-outlined text-[12px] sm:text-[13px]">verified</span> Verified</span>
+          </div>
+          <a href="product.html?id=1604" class="block">
+            <h3 class="font-display font-bold text-slate-900 group-hover:text-[#E11D2E] text-xs sm:text-base leading-tight line-clamp-1 sm:line-clamp-none transition-colors">Free Fire Diamonds</h3>
+          </a>
+          <p class="text-[11px] sm:text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed hidden sm:block">Official Free Fire Diamonds &amp; Memberships delivered via Player UID in minutes.</p>
+          <div class="hidden sm:flex flex-wrap items-center gap-1.5 mt-3">
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Player UID Only</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">No Password</span>
+            <span class="px-2 py-0.5 bg-[#FFF1F2] border border-red-100 rounded-md text-[11px] text-rose-900 font-medium">Live Rate</span>
+          </div>
+        </div>
+        <div class="mt-3 sm:mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between gap-1">
+          <div>
+            <span class="text-[9px] sm:text-[11px] text-slate-400 block leading-none">Live Market Rate</span>
+            <div class="text-xs sm:text-base font-display font-bold text-[#E11D2E] leading-tight">Ask Price</div>
+          </div>
+          <a href="product.html?id=1604" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#E11D2E] to-[#BE1221] hover:from-[#BE1221] hover:to-[#9F1239] text-white font-bold text-[10px] sm:text-xs uppercase tracking-wider flex items-center justify-center gap-0.5 sm:gap-1 shadow-sm shadow-red-600/20 transition-all shrink-0">
             <span class="material-symbols-outlined text-[12px] sm:text-[14px]">bolt</span>
             <span>Unbox</span>
           </a>
@@ -1169,7 +1313,7 @@
       <div class="w-11 h-11 rounded-xl bg-[#FFF1F2] border border-red-200 flex items-center justify-center text-[#E11D2E] font-display font-bold text-lg mb-4">01</div>
       <h3 class="font-display font-bold text-[#0F172A] text-base mb-2">Select Your Plan</h3>
       <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-        Browse our 19 verified digital products, click <strong>"Order"</strong>, and pick your preferred duration or screen count from the live options.
+        Browse our 23 verified digital products, click <strong>"Order"</strong>, and pick your preferred duration or screen count from the live options.
       </p>
     </div>
 
@@ -1496,7 +1640,7 @@
     </div>
 
     <div class="border-t border-slate-200 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-slate-500">
-      <span>© 2026 SebaBoxBD — 19 verified digital products in stock.</span>
+      <span>© 2026 SebaBoxBD — 23 verified digital products in stock.</span>
       <span class="inline-flex items-center gap-1.5"><span class="material-symbols-outlined text-[14px] text-emerald-600">verified</span>100% official licenses • Prices in BDT (৳) • Made for Bangladesh 🇧🇩</span>
     </div>
   </div>
